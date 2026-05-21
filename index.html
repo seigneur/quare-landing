@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quare — Drop it. Share it. Done.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #07070F; }
+
+    .glow { box-shadow: 0 0 80px rgba(124,58,237,0.45), 0 0 160px rgba(124,58,237,0.2); }
+    .glow-text { text-shadow: 0 0 40px rgba(167,139,250,0.6); }
+    .gradient-text {
+      background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 50%, #EC4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(124,58,237,0.3);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7C3AED, #6D28D9);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+      box-shadow: 0 0 30px rgba(124,58,237,0.5);
+      transform: scale(1.03);
+    }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+  <div class="noise"></div>
+
+  <!-- Nav -->
+  <nav class="relative z-10 flex items-center justify-between px-8 py-6 max-w-6xl mx-auto">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center glow" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">
+        <span class="font-black text-white text-lg">Q</span>
+      </div>
+      <span class="font-bold text-lg tracking-tight">quare</span>
+    </div>
+    <a href="#how" class="text-sm text-violet-300 hover:text-white transition-colors">How it works</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative z-10 text-center px-6 pt-16 pb-24 max-w-5xl mx-auto">
+    <!-- Q logo -->
+    <div class="flex justify-center mb-10">
+      <div class="w-28 h-28 rounded-full flex items-center justify-center glow" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">
+        <span class="font-black text-white glow-text" style="font-size:4rem;line-height:1">Q</span>
+      </div>
+    </div>
+
+    <p class="text-violet-400 uppercase tracking-widest text-sm font-semibold mb-4">No accounts. No nonsense.</p>
+
+    <h1 class="text-6xl md:text-8xl font-black leading-none mb-6 tracking-tight">
+      Share anything.<br/>
+      <span class="gradient-text">Just scan.</span>
+    </h1>
+
+    <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed">
+      Quare turns your documents into a QR code.<br/>
+      Anyone with the code — and a 6-digit pin — gets in.<br/>
+      <span class="text-white font-medium">Everyone else? Nope.</span>
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#how" class="btn-primary px-8 py-4 rounded-2xl font-bold text-white text-lg">
+        See how it works
+      </a>
+      <a href="https://github.com/seigneur/quare" target="_blank"
+         class="px-8 py-4 rounded-2xl font-bold text-violet-300 text-lg border border-violet-700 hover:border-violet-400 hover:text-white transition-all">
+        View on GitHub →
+      </a>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="relative z-10 max-w-6xl mx-auto px-8">
+    <div class="h-px bg-gradient-to-r from-transparent via-violet-700 to-transparent"></div>
+  </div>
+
+  <!-- How it works -->
+  <section id="how" class="relative z-10 px-6 py-24 max-w-5xl mx-auto">
+    <p class="text-center text-violet-400 uppercase tracking-widest text-sm font-semibold mb-4">The whole thing is embarrassingly simple</p>
+    <h2 class="text-center text-4xl md:text-5xl font-black mb-16">Three steps.<br/><span class="gradient-text">Zero drama.</span></h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Step 1 -->
+      <div class="card-hover p-8 rounded-3xl border border-violet-900" style="background:rgba(124,58,237,0.07)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-2xl font-black" style="background:rgba(124,58,237,0.2);color:#A78BFA">1</div>
+        <h3 class="text-xl font-bold mb-3">Drop your file</h3>
+        <p class="text-gray-400 leading-relaxed">Upload any document. Quare stores it securely on AWS S3 — encrypted, private, yours.</p>
+      </div>
+      <!-- Step 2 -->
+      <div class="card-hover p-8 rounded-3xl border border-violet-900" style="background:rgba(124,58,237,0.07)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-2xl font-black" style="background:rgba(124,58,237,0.2);color:#A78BFA">2</div>
+        <h3 class="text-xl font-bold mb-3">Get a QR + PIN</h3>
+        <p class="text-gray-400 leading-relaxed">You get a scannable QR code and a 6-digit PIN. Share both — or just the PIN. Your call.</p>
+      </div>
+      <!-- Step 3 -->
+      <div class="card-hover p-8 rounded-3xl border border-violet-900" style="background:rgba(124,58,237,0.07)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6 text-2xl font-black" style="background:rgba(124,58,237,0.2);color:#A78BFA">3</div>
+        <h3 class="text-xl font-bold mb-3">They scan, they're in</h3>
+        <p class="text-gray-400 leading-relaxed">Recipient scans the QR code, types the PIN, and gets the document. No app. No sign-up. Done.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="relative z-10 px-6 py-16 max-w-5xl mx-auto">
+    <div class="rounded-3xl p-12 text-center border border-violet-800" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(109,40,217,0.08))">
+      <h2 class="text-3xl md:text-5xl font-black mb-4">Built for people who hate<br/><span class="gradient-text">friction.</span></h2>
+      <p class="text-gray-400 text-lg max-w-xl mx-auto mb-10">No accounts. No passwords. No cloud storage subscriptions.<br/>Just a QR code between you and whoever needs your file.</p>
+      <div class="grid sm:grid-cols-3 gap-6 text-left">
+        <div>
+          <div class="text-violet-400 text-2xl mb-2">🔒</div>
+          <h4 class="font-bold mb-1">PIN-gated</h4>
+          <p class="text-gray-500 text-sm">Only people with the PIN can access the document. Everyone else hits a wall.</p>
+        </div>
+        <div>
+          <div class="text-violet-400 text-2xl mb-2">⚡</div>
+          <h4 class="font-bold mb-1">Instant</h4>
+          <p class="text-gray-500 text-sm">Scan, enter PIN, done. No waiting for email invites or permission requests.</p>
+        </div>
+        <div>
+          <div class="text-violet-400 text-2xl mb-2">📱</div>
+          <h4 class="font-bold mb-1">Cross-platform</h4>
+          <p class="text-gray-500 text-sm">iOS, Android, and web. Use whichever you have in your pocket right now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 px-6 py-24 text-center max-w-3xl mx-auto">
+    <h2 class="text-5xl md:text-6xl font-black mb-6">Ready to<br/><span class="gradient-text">drop the drama?</span></h2>
+    <p class="text-gray-400 text-lg mb-10">Coming soon to iOS, Android, and the web.<br/>Follow along on GitHub.</p>
+    <a href="https://github.com/seigneur/quare" target="_blank"
+       class="btn-primary inline-block px-10 py-5 rounded-2xl font-bold text-white text-xl">
+      Star on GitHub →
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-gray-900 py-8 text-center text-gray-600 text-sm">
+    <p>&copy; 2026 Quare. No accounts were harmed in the making of this product.</p>
+  </footer>
+</body>
+</html>
